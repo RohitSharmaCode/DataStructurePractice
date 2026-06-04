@@ -1,0 +1,1 @@
+Dymanic Programming - breaking down the problem into simpler subparts that aims to solve the same problem at a smaller level.
