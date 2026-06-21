@@ -1,0 +1,109 @@
+# 2048 Grid Simulation
+
+You are given a **4 × 4** grid representing the state of a 2048 game board. Each cell contains a non-negative integer, where `0` represents an empty cell.
+
+You are also given a sequence of **N moves**. Each move is one of:
+
+* `L` — Move Left
+* `R` — Move Right
+* `U` — Move Up
+* `D` — Move Down
+
+For each move:
+
+1. All non-zero tiles slide as far as possible in the chosen direction.
+2. If two adjacent tiles with the same value collide, they merge into a single tile whose value is the sum of the two tiles.
+3. A tile resulting from a merge cannot merge again during the same move.
+4. After all possible merges, the tiles slide again to fill any gaps.
+5. No new tile is added to the board after a move.
+
+Your task is to simulate all the given moves and return the final state of the board.
+
+---
+
+### Example
+
+#### Initial Board
+
+```text
+2 0 2 4
+4 4 0 0
+2 2 2 2
+0 0 0 2
+```
+
+#### Moves
+
+```text
+L U
+```
+
+#### Final Board
+
+```text
+8 8 2 0
+4 0 0 0
+2 0 0 0
+0 0 0 0
+```
+
+---
+
+### Important Notes
+
+#### Example 1
+
+Input Row:
+
+```text
+2 2 2 0
+```
+
+After Left Move:
+
+```text
+4 2 0 0
+```
+
+---
+
+#### Example 2
+
+Input Row:
+
+```text
+2 2 2 2
+```
+
+After Left Move:
+
+```text
+4 4 0 0
+```
+
+Not:
+
+```text
+8 0 0 0
+```
+
+because a tile can participate in at most one merge during a move.
+
+---
+
+### Function Signature (C++)
+
+```cpp
+vector<vector<int>> simulate2048(
+    vector<vector<int>>& board,
+    string moves
+);
+```
+
+where:
+
+* `board` is a 4 × 4 grid.
+* `moves[i] ∈ {'L','R','U','D'}`.
+
+Return the final board after executing all moves.
+
